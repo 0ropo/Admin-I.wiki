@@ -11,7 +11,11 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 
 3. C'est lors d'un ping vers le nom de domaine www.google.com(8.8.8.8) que j'ai eu un message d'erreur. "ping: www.google.com.: Temporary failure in name resolution".
 
-4. Effectivement en examinant les échanges capturée sur ma trace Wireshark, j'observe que lors de la requête DHCP de client-1 aucune information sur le serveur DNS n'est fournie(l'option 6 n'apparaît pas).
+4. J'ai effectué plusieurs dig pour vérifier si le serveur DNS est fonctionnel. Sans surprise la commande  dig www.google.com ne m'a donné aucune réponse. Cependant en faisant un dig @192.168.0.1 www.google.com je remarque que je reçois des informations. Cela me permet de conclure que le résolveur DNS est correctement configuré selon moi. J'ai été vérifié dans le
+ 
+5. Effectivement en examinant les échanges capturée sur ma trace Wireshark, j'observe que lors de la requête DHCP de client-1 aucune information sur le serveur DNS n'est fournie(l'option 6 n'apparaît pas).
+
+6. Je modifie le fichier dhcpd.conf qui se trouve dans /etc/dhcp/ avec nano. J'y ajoute "option domain-name-servers 192.168.0.1;" afin qu'il puisse donner l'info dans ses offer. Je relance 
 
 ***
 ## `ifconfig`
@@ -49,21 +53,35 @@ Elle fait principalement de :
 
 ***
 
+## Commande `dig`
+
+La commande `dig` est un outil utilisé pour interroger les serveurs DNS (Domain Name System). Elle permet de récupérer des informations sur la résolution DNS, comme les enregistrements associés à un nom de domaine, les adresses IP, les serveurs de messagerie, etc.
+
+
+***
+
+
+
 
 ## `Wireshark`
 
 Wireshark est un outil utilisé pour capturer et analyser les paquets sur un réseau. Son utilisation principale consiste à capturer le trafic réseau et à l'analyser pour diagnostiquer les problèmes ou comprendre le fonctionnement du réseau.
 
+***
+## nano
+
+"nano", est un éditeur de texte sur les systèmes de base Unix dont Linux. On peut principalement l'utiliser pour l'éditage, la modification, la sauvegarde de fichier. 
 
 
 
 ## Description du problème
 
-J'ai commencé par regarder si le PC avait une adresse IP valable. Après avoir vérifié la connectivité au serveur DHCP via une requête DORA, aucun problème n'a été trouvé. Cependant après avoir fait plusieurs ping, j'ai identifié des problèmes de résolution DNS. En regardant les échanges qui ont été capturées j'ai observé qu'il n'y avait pas d'information sur le serveur DNS qui a été offerte sur 
+J'ai commencé par regarder si le PC avait une adresse IP valable. Après avoir vérifié la connectivité au serveur DHCP via une requête DORA, aucun problème n'a été trouvé. Cependant après avoir fait plusieurs ping, j'ai identifié des problèmes de résolution DNS. En regardant les échanges qui ont été capturées j'ai observé qu'il n'y avait pas d'information sur le serveur DNS qui a été offerte par le serveur DHCP. En allant vérifier je confirme que le fichier resolv.conf sur le PC ne contient pas d'adresse vers le résolveur DNS. **L'erreur viendrait donc du serveur DHCP.**
 
+Je pense que le client ne peut naviguer sur internet à cause des problèmes de résolutions DNS. Si il n'a pas de résolveur DNS à qui faire des requêtes il ne peut pas savoir vers quel adresse IP s'orienter. 
 
-
-
+## Solution proposée
+La solution que je propose consiste à éditer le fichier de configuration du serveur DHCP. Il se trouve dans /etc/dhcp/ et porte le nom de dhcpd.conf. Il faut juste y ajouter la ligne "option-domain-name-servers 192.168.0.1;". Ensuite il faut juste le redémarrer et faire un dhclient -r sur le client et un dhclient afin d'actualiser les données. Ainsi le client recevra l'adresse du résolveur. J'ai réeffectuer un dig www.google.com et cette fois c'est fonctionnel. Je termine par utilisé un ping vers www.google.com et ça fonctionne.
 
 
 
