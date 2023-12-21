@@ -5,18 +5,6 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 
 # Les outils utilisés durant le processus
 
-1. Pour commencer, j'ai voulu vérifier la connectivité du PC du client au réseau. Grâce à ifconfig, j'ai pu observer que le PC client-1 ne possède pas d'adresse IP sur le réseau. Par la suite j'ai décidé d'effectuer un dhclient pour remédier à ce problème. Pour revérifier j'ai utilisé la commande ifconfig. Cette fois-ci, le PC du client-1 à bien reçu une adresse IP.
-
-2. Après vérification j'ai remarqué qu'il n'y a pas de problème au niveau de la connectivité à internet. Pour vérifier cela, j'ai utiliser plusieurs fois la commande ping. Une première fois sur l'adresse 8.8.8.8. J'ai utilisé l'adresse IP dans un premier temps afin de séparer le diagnostic de problème petit à petit. Le résultat du ping est positif puisque le PC reçoit une réponse. 
-
-3. C'est lors d'un ping vers le nom de domaine www.google.com(8.8.8.8) que j'ai eu un message d'erreur. "ping: www.google.com.: Temporary failure in name resolution".
-
-4. J'ai effectué plusieurs dig pour vérifier si le serveur DNS est fonctionnel. Sans surprise la commande  dig www.google.com ne m'a donné aucune réponse. Cependant en faisant un dig @192.168.0.1 www.google.com je remarque que je reçois des informations. Cela me permet de conclure que le résolveur DNS est correctement configuré selon moi. J'ai été vérifié dans le fichier resolv.conf sur le PC du client et il n'a pas d'information concernant le résolveur DNS.
- 
-5. Effectivement en examinant les échanges capturée sur ma trace Wireshark, j'observe que lors de la requête DHCP de client-1 aucune information sur le serveur DNS n'est fournie(l'option 6 n'apparaît pas).
-
-6. Je modifie le fichier dhcpd.conf qui se trouve dans /etc/dhcp/ avec nano. J'y ajoute "option domain-name-servers 192.168.0.1;" afin qu'il puisse donner l'info dans ses offer. Je relance le serveur DHCP et je fais un dhclient -r et un dhclient pour refaire une une demande d'adresse IP depuis le PC client. Une fois l'adresse IP obtenue, je vois que cette fois l'IP du serveur DNS est donné. Je fais donc un ping vers www.google.com et je reçois les réponses. J'ai aussi fais un dig www.google.com. Les 2 reçoivent des réponses.
-
 ***
 ## `ifconfig`
 
@@ -71,6 +59,32 @@ Wireshark est un outil utilisé pour capturer et analyser les paquets sur un ré
 ## nano
 
 "nano", est un éditeur de texte sur les systèmes de base Unix dont Linux. On peut principalement l'utiliser pour l'éditage, la modification, la sauvegarde de fichier. 
+
+
+1. Pour commencer, j'ai voulu vérifier la connectivité du PC du client au réseau. Grâce à ifconfig, j'ai pu observer que le PC client-1 ne possède pas d'adresse IP sur le réseau. Par la suite j'ai décidé d'effectuer un dhclient pour remédier à ce problème. Pour revérifier j'ai utilisé la commande ifconfig. Cette fois-ci, le PC du client-1 à bien reçu une adresse IP.
+
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20210941.png)
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20211759.png)
+
+
+
+2. Après vérification j'ai remarqué qu'il n'y a pas de problème au niveau de la connectivité à internet. Pour vérifier cela, j'ai utiliser plusieurs fois la commande ping. Une première fois sur l'adresse 8.8.8.8. J'ai utilisé l'adresse IP dans un premier temps afin de séparer le diagnostic de problème petit à petit. Le résultat du ping est positif puisque le PC reçoit une réponse. !
+[](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20211819.png)
+
+3. C'est lors d'un ping vers le nom de domaine www.google.com(8.8.8.8) que j'ai eu un message d'erreur. "ping: www.google.com.: Temporary failure in name resolution".
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20211828.png)
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20215511.png)
+
+
+4. J'ai effectué plusieurs dig pour vérifier si le serveur DNS est fonctionnel. Sans surprise la commande  dig www.google.com ne m'a donné aucune réponse. Cependant en faisant un dig @192.168.0.1 www.google.com je remarque que je reçois des informations. Cela me permet de conclure que le résolveur DNS est correctement configuré selon moi. J'ai été vérifié dans le fichier resolv.conf sur le PC du client et il n'a pas d'information concernant le résolveur DNS.
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20215454.png)
+
+
+ 
+5. Effectivement en examinant les échanges capturée sur ma trace Wireshark, j'observe que lors de la requête DHCP de client-1 aucune information sur le serveur DNS n'est fournie(l'option 6 n'apparaît pas).
+
+6. Je modifie le fichier dhcpd.conf qui se trouve dans /etc/dhcp/ avec nano. J'y ajoute "option domain-name-servers 192.168.0.1;" afin qu'il puisse donner l'info dans ses offer. Je relance le serveur DHCP et je fais un dhclient -r et un dhclient pour refaire une une demande d'adresse IP depuis le PC client. Une fois l'adresse IP obtenue, je vois que cette fois l'IP du serveur DNS est donné. Je fais donc un ping vers www.google.com et je reçois les réponses. J'ai aussi fais un dig www.google.com. Les 2 reçoivent des réponses.
+
 
 
 
