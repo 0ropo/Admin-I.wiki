@@ -75,18 +75,20 @@ Wireshark est un outil utilisé pour capturer et analyser les paquets sur un ré
 3. C'est lors d'un ping vers le nom de domaine www.google.com(8.8.8.8) que j'ai eu un message d'erreur. "ping: www.google.com.: Temporary failure in name resolution".
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20211828.png)
 
-![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20215511.png)
-
 
 4. J'ai effectué plusieurs dig pour vérifier si le serveur DNS est fonctionnel. Sans surprise la commande  dig www.google.com ne m'a donné aucune réponse. Cependant en faisant un dig @192.168.0.1 www.google.com je remarque que je reçois des informations. Cela me permet de conclure que le résolveur DNS est correctement configuré selon moi. J'ai été vérifié dans le fichier resolv.conf sur le PC du client et il n'a pas d'information concernant le résolveur DNS.
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20215454.png)
 
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20215511.png)
 
- 
 5. Effectivement en examinant les échanges capturée sur ma trace Wireshark, j'observe que lors de la requête DHCP de client-1 aucune information sur le serveur DNS n'est fournie(l'option 6 n'apparaît pas).
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20213105.png)
+
 
 6. Je modifie le fichier dhcpd.conf qui se trouve dans /etc/dhcp/ avec nano. J'y ajoute "option domain-name-servers 192.168.0.1;" afin qu'il puisse donner l'info dans ses offer. Je relance le serveur DHCP et je fais un dhclient -r et un dhclient pour refaire une une demande d'adresse IP depuis le PC client. Une fois l'adresse IP obtenue, je vois que cette fois l'IP du serveur DNS est donné. Je fais donc un ping vers www.google.com et je reçois les réponses. J'ai aussi fais un dig www.google.com. Les 2 reçoivent des réponses.
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20232817.png)
 
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20232848.png)
 
 
 
@@ -99,7 +101,7 @@ Je pense que le client ne peut pas naviguer sur internet à cause des problèmes
 ## Solution proposée
 La solution que je propose consiste à éditer le fichier de configuration du serveur DHCP. Il se trouve dans /etc/dhcp/ et porte le nom de dhcpd.conf. Il faut juste y ajouter la ligne "option-domain-name-servers 192.168.0.1;". Ensuite il faut juste le redémarrer et faire un dhclient -r sur le client et un dhclient afin d'actualiser les données. Ainsi le client recevra l'adresse du résolveur. J'ai réeffectuer un dig www.google.com et cette fois je reçois bien des réponses. Je termine par utiliser un ping vers www.google.com et ça fonctionne. 
 
-
+x
 
 
  
