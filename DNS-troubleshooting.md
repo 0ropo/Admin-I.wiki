@@ -104,7 +104,7 @@ Je pense que le client ne peut pas naviguer sur internet à cause des problèmes
 ## Solution proposée
 La solution que je propose consiste à éditer le fichier de configuration du serveur DHCP. Il se trouve dans /etc/dhcp/ et porte le nom de dhcpd.conf. Il faut juste y ajouter la ligne "option-domain-name-servers 192.168.0.1;". Ensuite il faut juste le redémarrer et faire un dhclient -r sur le client et un dhclient afin d'actualiser les données. Ainsi le client recevra l'adresse du résolveur. J'ai réeffectuer un dig www.google.com et cette fois je reçois bien des réponses. Je termine par utiliser un ping vers www.google.com et ça fonctionne. 
 
-x
+
 
 
  
