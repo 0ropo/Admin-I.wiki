@@ -78,7 +78,7 @@ Wireshark est un outil utilisé pour capturer et analyser les paquets sur un ré
 
 J'ai commencé par regarder si le PC avait une adresse IP valable. Après avoir vérifié la connectivité au serveur DHCP via une requête DORA, aucun problème n'a été trouvé. Cependant après avoir fait plusieurs ping, j'ai identifié des problèmes de résolution DNS. En regardant les échanges qui ont été capturées j'ai observé qu'il n'y avait pas d'information sur le serveur DNS qui a été offerte par le serveur DHCP. En allant vérifier je confirme que le fichier resolv.conf sur le PC ne contient pas d'adresse vers le résolveur DNS. **L'erreur viendrait donc du serveur DHCP.**
 
-Je pense que le client ne peut naviguer sur internet à cause des problèmes de résolutions DNS. Si il n'a pas de résolveur DNS à qui faire des requêtes il ne peut pas savoir vers quel adresse IP s'orienter. 
+Je pense que le client ne peut pas naviguer sur internet à cause des problèmes de résolutions DNS. Si il n'a pas de résolveur DNS à qui faire des requêtes il ne peut pas savoir vers quel adresse IP s'orienter. 
 
 ## Solution proposée
 La solution que je propose consiste à éditer le fichier de configuration du serveur DHCP. Il se trouve dans /etc/dhcp/ et porte le nom de dhcpd.conf. Il faut juste y ajouter la ligne "option-domain-name-servers 192.168.0.1;". Ensuite il faut juste le redémarrer et faire un dhclient -r sur le client et un dhclient afin d'actualiser les données. Ainsi le client recevra l'adresse du résolveur. J'ai réeffectuer un dig www.google.com et cette fois je reçois bien des réponses. Je termine par utiliser un ping vers www.google.com et ça fonctionne. 
