@@ -70,6 +70,7 @@ Wireshark est un outil utilisé pour capturer et analyser les paquets sur un ré
 
 
 2. Après vérification j'ai remarqué qu'il n'y a pas de problème au niveau de la connectivité à internet. Pour vérifier cela, j'ai utiliser plusieurs fois la commande ping. Une première fois sur l'adresse 8.8.8.8. J'ai utilisé l'adresse IP dans un premier temps afin de séparer le diagnostic de problème petit à petit. Le résultat du ping est positif puisque le PC reçoit une réponse. !
+
 [](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20211819.png)
 
 3. C'est lors d'un ping vers le nom de domaine www.google.com(8.8.8.8) que j'ai eu un message d'erreur. "ping: www.google.com.: Temporary failure in name resolution".
