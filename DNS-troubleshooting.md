@@ -1,0 +1,71 @@
+# Troubleshooting DNS 1
+
+## Symptôme
+L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer sur Internet depuis la dernière mise à jour du réseau.
+
+# Les outils utilisés durant le processus
+
+1. Pour commencer, j'ai voulu vérifier la connectivité du PC du client au réseau. Grâce à ifconfig, j'ai pu observer que le PC client-1 ne possède pas d'adresse IP sur le réseau. Par la suite j'ai décidé d'effectuer un dhclient pour remédier à ce problème. Pour revérifier j'ai utilisé la commande ifconfig. Cette fois-ci, le PC du client-1 à bien reçu une adresse IP.
+
+2. Après vérification j'ai remarqué qu'il n'y a pas de problème au niveau de la connectivité à internet. Pour vérifier cela, j'ai utiliser plusieurs fois la commande ping. Une première fois sur l'adresse 8.8.8.8. J'ai utilisé l'adresse IP dans un premier temps afin de séparer le diagnostic de problème petit à petit. Le résultat du ping est positif puisque le PC reçoit une réponse. 
+
+3. C'est lors d'un ping vers le nom de domaine www.google.com(8.8.8.8) que j'ai eu un message d'erreur. "ping: www.google.com.: Temporary failure in name resolution".
+
+4. Effectivement en examinant les échanges capturée sur ma trace Wireshark, j'observe que lors de la requête DHCP de client-1 aucune information sur le serveur DNS n'est fournie(l'option 6 n'apparaît pas).
+
+***
+## `ifconfig`
+
+`ifconfig` est une commande utilisée dans les systèmes Unix et Linux qui affiche les informations sur les interfaces réseau d'un appareil.(dont l'adresse ip,mac,etc.) 
+
+Ses fonctionnalités principales comprennent :
+- L'affichage des interfaces réseau sur l'appareil.
+- L'affichage des adresses IP, les masques de sous-réseaux et la passerelle par défaut.
+- L'état d'activation des interfaces réseau.
+- L'affichage des paquets transmis ou reçus.
+
+***
+
+
+## `dhclient`
+
+`dhclient` est une commande utilisée pour obtenir une adresse IP à partir d'un serveur DHCP (Dynamic Host Configuration Protocol). 
+
+Elle sert principalement à:
+- Faire la demande d'une adresse IP, d'une passerelle et d'autres paramètres réseau à un serveur DHCP.
+- Renouveler ou libérer une adresse IP attribuée précédemment par le serveur DHCP.
+- Configurer dynamiquement des paramètres réseau sur un appareil.
+
+***
+
+## `ping`
+
+`ping` est une commande Linux utilisée pour tester la connectivité réseau entre deux appareils. Elle envoie des paquets ICMP Echo Request et attend en retour des réponses ICMP Echo Reply. 
+
+Elle fait principalement de :
+- La vérification de la connectivité entre 2 appareils sur le réseau en utilisant des requêtes ICMP.
+- L'identification des problèmes de connectivité, de latence ou de perte de paquets entre les appareils.
+- L'utilisation de la commande avec des adresses IP ou des noms de domaine pour tester la résolution DNS et la connectivité réseau.
+
+***
+
+
+## `Wireshark`
+
+Wireshark est un outil utilisé pour capturer et analyser les paquets sur un réseau. Son utilisation principale consiste à capturer le trafic réseau et à l'analyser pour diagnostiquer les problèmes ou comprendre le fonctionnement du réseau.
+
+
+
+
+## Description du problème
+
+J'ai commencé par regarder si le PC avait une adresse IP valable. Après avoir vérifié la connectivité au serveur DHCP via une requête DORA, aucun problème n'a été trouvé. Cependant après avoir fait plusieurs ping, j'ai identifié des problèmes de résolution DNS. En regardant les échanges qui ont été capturées j'ai observé qu'il n'y avait pas d'information sur le serveur DNS qui a été offerte sur 
+
+
+
+
+
+
+
+
+ 
