@@ -64,6 +64,7 @@ Wireshark est un outil utilisé pour capturer et analyser les paquets sur un ré
 1. Pour commencer, j'ai voulu vérifier la connectivité du PC du client au réseau. Grâce à ifconfig, j'ai pu observer que le PC client-1 ne possède pas d'adresse IP sur le réseau. Par la suite j'ai décidé d'effectuer un dhclient pour remédier à ce problème. Pour revérifier j'ai utilisé la commande ifconfig. Cette fois-ci, le PC du client-1 à bien reçu une adresse IP.
 
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20210941.png)
+
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20211759.png)
 
 
@@ -73,6 +74,7 @@ Wireshark est un outil utilisé pour capturer et analyser les paquets sur un ré
 
 3. C'est lors d'un ping vers le nom de domaine www.google.com(8.8.8.8) que j'ai eu un message d'erreur. "ping: www.google.com.: Temporary failure in name resolution".
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20211828.png)
+
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20215511.png)
 
 
