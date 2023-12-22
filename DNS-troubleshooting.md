@@ -1,7 +1,4 @@
-# Troubleshooting DNS 1
-
-## Symptôme
-L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer sur Internet depuis la dernière mise à jour du réseau.
+# Troubleshooting DNS 
 
 # Les outils utilisés durant le processus
 
@@ -62,6 +59,12 @@ Wireshark est un outil utilisé pour capturer et analyser les paquets sur un ré
 
 ***
 
+# Troubleshooting DNS 2
+
+## Symptôme
+L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer sur Internet depuis la dernière mise à jour du réseau.
+
+## Mode opératoire
 
 1. Pour commencer, j'ai voulu vérifier la connectivité du PC du client au réseau. Grâce à ifconfig, j'ai pu observer que le PC client-1 ne possède pas d'adresse IP sur le réseau. Par la suite j'ai décidé d'effectuer un dhclient pour remédier à ce problème. Pour revérifier j'ai utilisé la commande ifconfig. Cette fois-ci, le PC du client-1 à bien reçu une adresse IP.
 
@@ -104,6 +107,8 @@ Je pense que le client ne peut pas naviguer sur internet à cause des problèmes
 ## Solution proposée
 La solution que je propose consiste à éditer le fichier de configuration du serveur DHCP. Il se trouve dans /etc/dhcp/ et porte le nom de dhcpd.conf. Il faut juste y ajouter la ligne "option-domain-name-servers 192.168.0.1;". Ensuite il faut juste le redémarrer et faire un dhclient -r sur le client et un dhclient afin d'actualiser les données. Ainsi le client recevra l'adresse du résolveur. J'ai réeffectuer un dig www.google.com et cette fois je reçois bien des réponses. Je termine par utiliser un ping vers www.google.com et ça fonctionne. 
 
+***
+# Troubleshooting DNS 2
 
 
 
