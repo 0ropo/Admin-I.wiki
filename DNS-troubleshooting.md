@@ -1,6 +1,6 @@
 # Troubleshooting DNS 
 
-# Les outils utilisés durant le processus
+# Les outils utilisés durant les 3 processus de troubleshooting
 
 ***
 ## `ifconfig`
@@ -118,13 +118,27 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 ## Mode opératoire
 
-1. Je me suis connecté à l'ordinateur du client pour vérifier qu'il ait une adresse IP grâce à ifconfig. Comme c'était déjà le cas j'ai directement procédé à un ping www.google.com pour vérifier que le client ait accès à Internet. Le ping est réussi. J'en conclu pour l'instant qu'il possède un résolveur DNS.
+1. Je me suis connecté à l'ordinateur du client pour vérifier qu'il ait une adresse IP grâce à ifconfig. Comme c'était déjà le cas j'ai directement procédé à un ping www.google.com pour vérifier que le client ait accès à Internet. Le ping est réussi. J'en conclu pour l'instant qu'il sait qui est son résolveur DNS.
+![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20100446.png)
+![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20100517.png)
+
 
 2. Par la suite j'ai décidé de faire un ping vers www.formation.lab. Comme le client l'a précisé dans les symptômes il n'a pas accès à Internet. Le ping m'indique un message d'erreur disant qu'il ne reconnait pas le nom de domaine. J'effectue un dig sur www.formation.lab pour vérifier et le résultat montre que le résolveur DNS ne connait pas de machine possédant ce nom de domaine. Cela laisse penser qu'il y'a un problème avec le SOA.
+![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20100623.png)
+![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20170626.png)
+![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20100607.png)
 
-3. J'ai décidé de vérifier le fichier named.conf du résolveur pour commencer. J'utilise nano et je vois qu'il manque une zone vers formation.lab. Dans le doute j'ai aussi vérifié dans le fichier named.conf du SOA et il n'y a pas de problème. 
+3. Je vais voir dans Wireshark et je trouve dans ma capture que la réponse DNS ne contient pas d'adresse pour ce nom de domaine. 
+![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20171118.png)
 
-4. J'ai rajouté la zone manquante dans le fichier named.conf du résolveur DNS avec la commande nano.  
+4. J'ai décidé de vérifier le fichier named.conf du résolveur pour commencer. J'utilise nano et je vois qu'il manque une zone vers formation.lab. Dans le doute j'ai aussi vérifié dans le fichier named.conf du SOA et il n'y a pas de problème. 
+
+5. J'ai rajouté la zone manquante dans le fichier named.conf du résolveur DNS avec la commande nano. Puis j'ai relancé la machine avec named -g
+
+6. J'ai terminé par faire un dig et un ping sur www.formation.lab. Les 2 commandes reçoivent des réponses.
+![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20172147.png)
+![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20172134.png)
+
 
 ## Description du problème
 
@@ -133,4 +147,6 @@ Le client n'a pas pu accéder à l'intranet parce qu'il manquait une zone dans s
 ## Solution proposée
 
 Pour résoudre ce problème, il suffit de donner au résolveur l'adresse du SOA. Il faut lui donner une zone sur laquelle forwarder une fois qu'il reçoit une demande concernant une machine sur l'intranet.
+![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20172535.png)
 
+![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20172147.png)
