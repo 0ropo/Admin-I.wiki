@@ -59,7 +59,7 @@ Wireshark est un outil utilisé pour capturer et analyser les paquets sur un ré
 
 ***
 
-# Troubleshooting DNS 2
+# Troubleshooting DNS 1
 
 ## Symptôme
 L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer sur Internet depuis la dernière mise à jour du réseau.
@@ -110,6 +110,17 @@ La solution que je propose consiste à éditer le fichier de configuration du se
 ***
 # Troubleshooting DNS 2
 
+## Symptôme
+L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise.  
+
+## Mode opératoire
+
+1. Je me suis connecté à l'ordinateur du client pour vérifier qu'il ait une adresse IP grâce à ifconfig. Comme c'était déjà le cas j'ai directement procédé à un ping www.google.com pour vérifier que le client ait accès à Internet. Le ping est réussi. J'en conclu pour l'instant qu'il possède un résolveur DNS.
+
+2. Par la suite j'ai décidé de faire un ping vers www.formation.lab. Comme le client l'a précisé dans les symptômes il n'a pas accès à Internet. Le ping m'indique un message d'erreur disant qu'il ne reconnait pas le nom de domaine. J'effectue un dig sur www.formation.lab pour vérifier et le résultat montre que le résolveur DNS ne connait pas de machine possédant ce nom de domaine. Cela laisse penser qu'il y'a un problème avec le SOA.
+
+3. J'ai décidé de vérifier le fichier named.conf du résolveur pour commencer. J'utilise nano et je vois qu'il manque une zone vers formation.lab. Pour être sur j'ai aussi vérifié dans le fichier named.conf du SOA et il n'y a pas de problème. 
+
+4. J'y ai donc rajouté 
 
 
- 
