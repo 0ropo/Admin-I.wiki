@@ -42,6 +42,10 @@ Elle fait principalement de :
 
 La commande `dig` est un outil utilisé pour interroger les serveurs DNS (Domain Name System). Elle permet de récupérer des informations sur la résolution DNS, comme les enregistrements associés à un nom de domaine, les adresses IP, les serveurs de messagerie, etc.
 
+## Commande nslookup
+
+La commande `nslookup` est un outil de ligne de commande utilisé pour interroger les serveurs DNS afin d'obtenir des informations sur les noms de domaine et les adresses IP associées. Par rapport à dig, il a l'avantage d'afficher les informations plus simplement.
+
 
 ***
 
@@ -187,10 +191,11 @@ Sans surprise je reçois un message d'erreur. Je teste aussi avec nslookup pour 
 
 ![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20223830.png)
 
-3. En allant checker la config du SOA je remarque qu'il manque les points au nom de domaine. Sans ce point final le nom de domaine n'est plus considéré comme complet/absolu.
+3. En allant checker le fichier zone formation.lab du SOA je remarque qu'il manque les points au nom de domaine. Sans ce point final le nom de domaine n'est plus considéré comme complet/absolu. Il est normal qu'il soit pas possible d'y retrouver l'adresse IP par le client si le nom de domaine est "pas bon"
 ![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20231938.png)
 
 4. En utilisant nano je modifie la configuration. Je remarque aussi qu'il faut aussi compléter la ligne @ IN MX 10 mail par @ IN MX 10 mail.formation.lab.
+![](https://github.com/0ropo/Admin-I/blob/dns3/image_2023-12-22_235451203.png)
 
 
 
@@ -207,4 +212,4 @@ Sans surprise je reçois un message d'erreur. Je teste aussi avec nslookup pour 
 Cette fois-ci le client n'a pas pu accéder à l'intranet à cause d'une mauvaise configuration du SOA. En effet comme le nom de domaine a été mal écrit, il est mal interprété et non reconnaissable. 
 
 ## Solution proposée
-Personnellement, je pense qu'il suffit de modifier le fichier de configuration formation.lab qui se trouve dans le SOA. Il faut y réctifier
+Personnellement, je pense qu'il suffit de modifier le fichier de zone formation.lab qui se trouve dans le SOA. Il faut y réctifier les noms de domaines pour y mettre le nom absolu. De cette manière, la correspondance de l'adresse IP et du nom de domaine se fera convenablement. Le client pourra de nouveau accéder à l'intranet.
