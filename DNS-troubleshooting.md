@@ -133,7 +133,14 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 4. J'ai décidé de vérifier le fichier named.conf du résolveur pour commencer. J'utilise nano et je vois qu'il manque une zone vers formation.lab. Dans le doute j'ai aussi vérifié dans le fichier named.conf du SOA et il n'y a pas de problème. 
 
-5. J'ai rajouté la zone manquante dans le fichier named.conf du résolveur DNS avec la commande nano. Puis j'ai relancé la machine avec named -g
+named.conf du résolveur:
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-22%20215948.png)
+
+
+5. J'ai rajouté la zone manquante dans le fichier named.conf du résolveur DNS avec la commande nano. Puis j'ai relancé la machine avec named -g.
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-22%20220149.png)
+
+
 
 6. J'ai terminé par faire un dig et un ping sur www.formation.lab. Les 2 commandes reçoivent des réponses.
 ![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20172147.png)
@@ -146,7 +153,16 @@ Le client n'a pas pu accéder à l'intranet parce qu'il manquait une zone dans s
 
 ## Solution proposée
 
-Pour résoudre ce problème, il suffit de donner au résolveur l'adresse du SOA. Il faut lui donner une zone sur laquelle forwarder une fois qu'il reçoit une demande concernant une machine sur l'intranet.
+Pour résoudre ce problème, il suffit de donner au résolveur l'adresse du SOA. Il faut lui donner une zone sur laquelle forwarder une fois qu'il reçoit une demande concernant une machine sur l'intranet. 
+
+**zone "formation.lab" IN { **
+         **type forward;**
+         **forwarders { 192.168.0.2; }; **
+         **forward only;**
+**};**
+
+En précisant ceci dans le named.conf du résolveur cela devrait résoudre le problème.
+
 ![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20172535.png)
 
 ![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20172147.png)
