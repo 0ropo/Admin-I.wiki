@@ -166,3 +166,45 @@ En précisant ceci dans le named.conf du résolveur cela devrait résoudre le pr
 ![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20172535.png)
 
 ![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20172147.png)
+
+
+***
+
+# Troubleshooting DNS 3
+
+## Symptôme
+Symptôme : Comme pour la situation 2, l'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut plus travailler sur le site intranet de l'entreprise.  
+
+## Description du mode opératoire
+
+1. J'ai commencé par faire un ifconfig sur la machine du client pour vérifier qu'il ait bien une adresse IP. Je continue par faire un ping directement.
+Sans surprise je reçois un message d'erreur. Je teste aussi avec nslookup pour vérifier, toujours sans succès.
+
+![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20223117.png)
+![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20223127.png)
+
+2. En ouvrant ma trace Wireshark je remarque que cette fois-ci le problème vient du SOA qui a surement du être mal configuré. En effet le PC client reçoit un retour de la part du résolveur qui dit qu'il y'a une erreur.
+
+![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20223830.png)
+
+3. En allant checker la config du SOA je remarque qu'il manque les points au nom de domaine. Sans ce point final le nom de domaine n'est plus considéré comme complet/absolu.
+![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20231938.png)
+
+4. En utilisant nano je modifie la configuration. Je remarque aussi qu'il faut aussi compléter la ligne @ IN MX 10 mail par @ IN MX 10 mail.formation.lab.
+
+
+
+5. Il suffit maintenant de relancer le SOA avec named -g, cette fois-ci pas de message d'erreur donc ça présage du bon. 
+![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20232414.png)
+
+6. Je refais un ping , un dig et encore un nslookup depuis le client. Les réponses qui reviennent sont positives me confirmant bien que le client peut accéder à l'intranet.
+
+![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20232551.png)
+![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20232616.png)
+![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20232631.png)
+
+## Description du problème
+Cette fois-ci le client n'a pas pu accéder à l'intranet à cause d'une mauvaise configuration du SOA. En effet comme le nom de domaine a été mal écrit, il est mal interprété et non reconnaissable. 
+
+## Solution proposée
+Personnellement, je pense qu'il suffit de modifier le fichier de configuration formation.lab qui se trouve dans le SOA. Il faut y réctifier
