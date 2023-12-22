@@ -106,6 +106,9 @@ Je pense que le client ne peut pas naviguer sur internet à cause des problèmes
 
 ## Solution proposée
 La solution que je propose consiste à éditer le fichier de configuration du serveur DHCP. Il se trouve dans /etc/dhcp/ et porte le nom de dhcpd.conf. Il faut juste y ajouter la ligne "option-domain-name-servers 192.168.0.1;". Ensuite il faut juste le redémarrer et faire un dhclient -r sur le client et un dhclient afin d'actualiser les données. Ainsi le client recevra l'adresse du résolveur. J'ai réeffectuer un dig www.google.com et cette fois je reçois bien des réponses. Je termine par utiliser un ping vers www.google.com et ça fonctionne. 
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20220027.png)
+
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20232848.png)
 
 ***
 # Troubleshooting DNS 2
@@ -119,8 +122,15 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 
 2. Par la suite j'ai décidé de faire un ping vers www.formation.lab. Comme le client l'a précisé dans les symptômes il n'a pas accès à Internet. Le ping m'indique un message d'erreur disant qu'il ne reconnait pas le nom de domaine. J'effectue un dig sur www.formation.lab pour vérifier et le résultat montre que le résolveur DNS ne connait pas de machine possédant ce nom de domaine. Cela laisse penser qu'il y'a un problème avec le SOA.
 
-3. J'ai décidé de vérifier le fichier named.conf du résolveur pour commencer. J'utilise nano et je vois qu'il manque une zone vers formation.lab. Pour être sur j'ai aussi vérifié dans le fichier named.conf du SOA et il n'y a pas de problème. 
+3. J'ai décidé de vérifier le fichier named.conf du résolveur pour commencer. J'utilise nano et je vois qu'il manque une zone vers formation.lab. Dans le doute j'ai aussi vérifié dans le fichier named.conf du SOA et il n'y a pas de problème. 
 
-4. J'y ai donc rajouté 
+4. J'ai rajouté la zone manquante dans le fichier named.conf du résolveur DNS avec la commande nano.  
 
+## Description du problème
+
+Le client n'a pas pu accéder à l'intranet parce qu'il manquait une zone dans son résolveur DNS. Cette zone manquante concerne le SOA. Sans le SOA le résolveur ne peut faire sa demande à aucun appareil du réseau local qui possédait l'information sur le nom de domaine. 
+
+## Solution proposée
+
+Pour résoudre ce problème, il suffit de donner au résolveur l'adresse du SOA. Il faut lui donner une zone sur laquelle forwarder une fois qu'il reçoit une demande concernant une machine sur l'intranet.
 
