@@ -56,7 +56,7 @@ La commande `dig` est un outil utilisé pour interroger les serveurs DNS (Domain
 Wireshark est un outil utilisé pour capturer et analyser les paquets sur un réseau. Son utilisation principale consiste à capturer le trafic réseau et à l'analyser pour diagnostiquer les problèmes ou comprendre le fonctionnement du réseau.
 
 ***
-## nano
+## `nano`
 
 "nano", est un éditeur de texte sur les systèmes de base Unix dont Linux. On peut principalement l'utiliser pour l'éditage, la modification, la sauvegarde de fichier. 
 
