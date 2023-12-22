@@ -78,7 +78,7 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 
 
 
-2. Après vérification j'ai remarqué qu'il n'y a pas de problème au niveau de la connectivité à internet. Pour vérifier cela, j'ai utiliser plusieurs fois la commande ping. Une première fois sur l'adresse 8.8.8.8. J'ai utilisé l'adresse IP dans un premier temps afin de séparer le diagnostic de problème petit à petit. Le résultat du ping est positif puisque le PC reçoit une réponse. !
+2. Après vérification j'ai remarqué qu'il n'y a pas de problème au niveau de la connectivité à internet. Pour vérifier cela, j'ai utiliser plusieurs fois la commande ping. Une première fois sur l'adresse 8.8.8.8. J'ai utilisé l'adresse IP dans un premier temps afin de séparer le diagnostic de problème petit à petit. Le résultat du ping est positif puisque le PC reçoit une réponse. 
 
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20211819.png)
 
