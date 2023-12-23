@@ -131,6 +131,16 @@ Puis j'ai lancé ma machine avec apache2ctl start.
 
 1. J'ai utilisé la commande links 2 fois sur le pc client vers le serveur pour vérifier le problème et l'analyser dans Wireshark. La première fois avec l'url http://www.formation.lab/ et la deuxième fois avec http://www.formation.lab/index.html. Je confirme que la page html existe mais je soupçonne que la page par défaut n'a pas été configuré.
 
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20183800.png)
+
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20183808.png)
+
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20183815.png)
+
+
+
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20183821.png)
+
 2. En analysant ma trace je remarque que pour mon premier links il renvoie une erreur 404 (not found) et le deuxième renvoie un 200(OK) ce qui confirme mes soupçons. Les machines peuvent communiquer, mais il y'a un problème dans la configuration du serveur apache.
 
 3. Sur la machine www je vais dans /etc/apache2/apache2.conf et j'y ajoute la ligne DirectoryIndex index.html pour lui indiquer la page par défaut à afficher.
@@ -148,7 +158,7 @@ En observant de près les symptômes, je vois que la machine "Client-1" réussit
 
 Pour résoudre ce problème, j'ai configuré une page par défaut dans le fichier de configuration d'Apache pour permettre l'affichage automatique de la page d'accueil lorsqu'un client accède à un répertoire sans préciser de fichier. Il faut donc définir la directive DirectoryIndex pour spécifier les fichiers à utiliser comme pages par défaut. Une fois la modification effectuée, il faut redémarrer le serveur Apache pour appliquer les changements.
 
-`Listen 80
+Listen _80_
 ServerName www.formation.lab
 DirectoryIndex index.html
 
@@ -158,4 +168,4 @@ IncludeOptional mods-enabled/*.conf
 ErrorLog /var/log/apache2/error.log
 LogFormat "%h %l %u %t \"%r\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" combin>
 CustomLog /var/log/apache2/access.log combined
-LogLevel debug`
+LogLevel debug
