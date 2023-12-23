@@ -6,7 +6,7 @@
 
 # Troubleshooting DNS 
 
-# Les outils utilisés durant les 3 processus de troubleshooting
+# Les outils utilisés durant les 3 processus de troubleshooting (Machine utilisées sont marqués dans le mode opératoire plus bas)
 
 ***
 ## `ifconfig`
