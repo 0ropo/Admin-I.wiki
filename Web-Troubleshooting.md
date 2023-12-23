@@ -56,6 +56,7 @@ Le site web interne de l'entreprise qui vous consulte a toujours été accessibl
 
 ## Mode opératoire
 
+
 0.Comme d'habitude j'ai lancé toute les machines, sauf que cette fois-ci il manquait des modules sur le serveur apache. J'ai du les réinstaller grâce à aux commandes suivantes:
 
 * mkdir /etc/apache2/mods-enabled
@@ -71,10 +72,18 @@ Puis j'ai lancé ma machine avec apache2ctl start.
 1. J'ai essayé de faire un links depuis le PC client vers www.formation.lab. Et j'ai lancé une capture Wireshark entre le switch et le serveur www afin de voir ce qu'il s'y passe. Sans surprise le links m'affiche une erreur.  
 
 2. En allant voir dans ma trace Wireshark je remarque que le client essaie de communiquer avec le port 80 mais on voit qu'il y'a une erreur. J'inspecte le serveur www qui tourne sous apache2 avec la commande netstat -lnput. On voit que le serveur apache écoute sur le port 8080 ce qui veut dire que le fichier de configuration a du être mal configuré.
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20151159.png)
+
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20151549.png)
+
 
 3. Je vais dans etc/apache2/apache.conf et je change le fichier de configuration. En effet il a été mis sur 8080 il suffit donc de le mettre sur 80.
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20152024.png)
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20152036.png)
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20154322.png)
 
 4 J'ai relancé la machine et puis je suis allé vérifier sur la machine du client si tout fonctionne. Le links trouve la page html, ça fonctionne.
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20153642.png)
 
 ## Description du problème
 Le client essaie d'accéder au site web interne de son entreprise via formation.lab par son nom de domaine ou 192.168.0.4 par son adresse IP mais sans succès. Le problème vient de la machine www. Le fichier apache a été mal configuré ce qui explique pourquoi la page web est inaccessible. Il a été configuré sur le port 8080 mais le client fais une demande pour le port 80. Apache écoute sur le mauvais port, il suffit de changer la configuration.
@@ -93,3 +102,5 @@ ErrorLog /var/log/apache2/error.log
 LogFormat "%h %l %u %t \"%r\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" combined
 CustomLog /var/log/apache2/access.log combined
 LogLevel debug
+
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20153642.png)
