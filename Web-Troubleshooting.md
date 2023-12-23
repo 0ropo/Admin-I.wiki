@@ -159,6 +159,8 @@ Puis j'ai lancé ma machine avec apache2ctl start.
 
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20184414.png)
 
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20184455.png)
+
 
 ***
 
