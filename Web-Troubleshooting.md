@@ -147,3 +147,15 @@ En observant de près les symptômes, je vois que la machine "Client-1" réussit
 ## Solution proposée
 
 Pour résoudre ce problème, j'ai configuré une page par défaut dans le fichier de configuration d'Apache pour permettre l'affichage automatique de la page d'accueil lorsqu'un client accède à un répertoire sans préciser de fichier. Il faut donc définir la directive DirectoryIndex pour spécifier les fichiers à utiliser comme pages par défaut. Une fois la modification effectuée, il faut redémarrer le serveur Apache pour appliquer les changements.
+
+`Listen 80`
+`ServerName www.formation.lab`
+`DirectoryIndex index.html`
+
+`IncludeOptional mods-enabled/*.load`
+`IncludeOptional mods-enabled/*.conf`
+
+`ErrorLog /var/log/apache2/error.log`
+`LogFormat "%h %l %u %t \"%r\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" combin>`
+`CustomLog /var/log/apache2/access.log combined`
+`LogLevel debug`
