@@ -109,3 +109,41 @@ CustomLog /var/log/apache2/access.log combined
 LogLevel debug
 
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20153642.png)
+
+***
+# Troubleshooting Web 2
+
+## Symptôme
+La page d'accueil du site web interne de l'entreprise qui vous consulte a toujours été accessible depuis www.formation.lab ou encore 192.168.0.4. Aujourd'hui, ce lien ne donne plus de résultats.... Étrange car le site reste pourtant accessible via 192.168.0.4/index.html.  Qu'a-t-il pu se passer ?
+
+## Mode opératoire
+
+0. Même problème que dans premier troubleshooting, j'ai lancé toute les machines, et il manquait toujours des modules sur le serveur apache. J'ai du les réinstaller grâce à aux commandes suivantes:
+
+* mkdir /etc/apache2/mods-enabled
+* mkdir /etc/apache2/sites-enabled
+* a2enmod mpm_prefork
+* a2enmod authz_core
+* a2enmod dir
+* a2enmod mime
+
+Puis j'ai lancé ma machine avec apache2ctl start.
+
+1. J'ai utilisé la commande links 2 fois sur le pc client vers le serveur pour vérifier le problème et l'analyser dans Wireshark. La première fois avec l'url http://www.formation.lab/ et la deuxième fois avec http://www.formation.lab/index.html. Je confirme que la page html existe mais je soupçonne que la page par défaut n'a pas été configuré.
+
+2. En analysant ma trace je remarque que pour mon premier links il renvoie une erreur 404 (not found) et le deuxième renvoie un 200(OK) ce qui confirme mes soupçons. Les machines peuvent communiquer, mais il y'a un problème dans la configuration du serveur apache.
+
+3. Sur la machine www je vais dans /etc/apache2/apache2.conf et j'y ajoute la ligne DirectoryIndex index.html pour lui indiquer la page par défaut à afficher.
+
+4. Je redémarre le serveur apache et je réessaie d'utiliser links depuis la machine cliente. Cette fois ça marche. J'y ai rajouté le paramètre -force-html pour qu'il n'apparaisse pas sous forme d'html "brut" mais interpreté.
+
+
+***
+
+## Description du problème
+
+En observant de près les symptômes, je vois que la machine "Client-1" réussit à afficher la page d'accueil de [www.formation.lab](http://www.formation.lab/) uniquement lorsqu'elle fournit le chemin complet vers la page. J'en déduis qu'aucune page par défaut n'est configurée dans le fichier de configuration du serveur "apache2" pour être affichée lorsque les clients n'utilise pas l'URL complet.
+
+## Solution proposée
+
+Pour résoudre ce problème, j'ai configuré une page par défaut dans le fichier de configuration d'Apache pour permettre l'affichage automatique de la page d'accueil lorsqu'un client accède à un répertoire sans préciser de fichier. Il faut donc définir la directive DirectoryIndex pour spécifier les fichiers à utiliser comme pages par défaut. Une fois la modification effectuée, il faut redémarrer le serveur Apache pour appliquer les changements.
