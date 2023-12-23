@@ -143,9 +143,21 @@ Puis j'ai lancé ma machine avec apache2ctl start.
 
 2. En analysant ma trace je remarque que pour mon premier links il renvoie une erreur 404 (not found) et le deuxième renvoie un 200(OK) ce qui confirme mes soupçons. Les machines peuvent communiquer, mais il y'a un problème dans la configuration du serveur apache.
 
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20183911.png)
+
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20183939.png)
+
+
 3. Sur la machine www je vais dans /etc/apache2/apache2.conf et j'y ajoute la ligne DirectoryIndex index.html pour lui indiquer la page par défaut à afficher.
 
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20184120.png)
+
+
+
 4. Je redémarre le serveur apache et je réessaie d'utiliser links depuis la machine cliente. Cette fois ça marche. J'y ai rajouté le paramètre -force-html pour qu'il n'apparaisse pas sous forme d'html "brut" mais interpreté.
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20184403.png)
+
+![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20184414.png)
 
 
 ***
