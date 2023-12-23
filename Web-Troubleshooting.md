@@ -72,6 +72,9 @@ Puis j'ai lancé ma machine avec apache2ctl start.
 1. J'ai essayé de faire un links depuis le PC client vers www.formation.lab. Et j'ai lancé une capture Wireshark entre le switch et le serveur www afin de voir ce qu'il s'y passe. Sans surprise le links m'affiche une erreur.  
 
 2. En allant voir dans ma trace Wireshark je remarque que le client essaie de communiquer avec le port 80 mais on voit qu'il y'a une erreur. J'inspecte le serveur www qui tourne sous apache2 avec la commande netstat -lnput. On voit que le serveur apache écoute sur le port 8080 ce qui veut dire que le fichier de configuration a du être mal configuré.
+
+
+
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20151159.png)
 
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20151549.png)
@@ -83,6 +86,8 @@ Puis j'ai lancé ma machine avec apache2ctl start.
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20154322.png)
 
 4 J'ai relancé la machine et puis je suis allé vérifier sur la machine du client si tout fonctionne. Le links trouve la page html, ça fonctionne.
+
+
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-23%20153642.png)
 
 ## Description du problème
