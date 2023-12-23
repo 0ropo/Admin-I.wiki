@@ -10,7 +10,11 @@
 
 ## Commande : mkdir
 
-La commande `mkdir` (make directory) est utilisée pour créer un nouveau répertoire (dossier) dans un système de fichiers Linux. Elle permet d'organiser les données en créant des espaces de stockage logiques pour les fichiers. Voici un résumé de son utilisation :
+La commande `mkdir` (make directory) est utilisée pour créer un nouveau répertoire (dossier) dans un système de fichiers Linux. Elle permet d'organiser les données en créant des espaces de stockage logiques pour les fichiers. 
+
+##  Commande : apache2ctl start
+
+La commande `apache2ctl start` est utilisée pour démarrer le serveur web Apache sur les systèmes utilisant Apache HTTP Server. Elle permet de lancer le serveur et de mettre en service les sites web hébergés. 
 
 
 # Commande : netstat -ltnpu
@@ -39,12 +43,17 @@ Wireshark est un outil utilisé pour capturer et analyser les paquets sur un ré
 "nano", est un éditeur de texte sur les systèmes de base Unix dont Linux. On peut principalement l'utiliser pour l'éditage, la modification, la sauvegarde de fichier. 
 
 ***
+# Troubleshooting Web 1
+
 
 ## Symptôme 
 Le site web interne de l'entreprise qui vous consulte a toujours été accessible via www.formation.lab ou bien 192.168.0.4. Malheureusement, ce site n'est plus accessible aujourd'hui. Pourriez-vous jeter un coup d'œil afin de trouver une solution au problème?
 
 
 ***
+
+
+
 ## Mode opératoire
 
 0.Comme d'habitude j'ai lancé toute les machines, sauf que cette fois-ci il manquait des modules sur le serveur apache. J'ai du les réinstaller grâce à aux commandes suivantes:
@@ -56,7 +65,31 @@ Le site web interne de l'entreprise qui vous consulte a toujours été accessibl
 * a2enmod dir
 * a2enmod mime
 
+Puis j'ai lancé ma machine avec apache2ctl start.
+
 
 1. J'ai essayé de faire un links depuis le PC client vers www.formation.lab. Et j'ai lancé une capture Wireshark entre le switch et le serveur www afin de voir ce qu'il s'y passe. Sans surprise le links m'affiche une erreur.  
 
+2. En allant voir dans ma trace Wireshark je remarque que le client essaie de communiquer avec le port 80 mais on voit qu'il y'a une erreur. J'inspecte le serveur www qui tourne sous apache2 avec la commande netstat -lnput. On voit que le serveur apache écoute sur le port 8080 ce qui veut dire que le fichier de configuration a du être mal configuré.
 
+3. Je vais dans etc/apache2/apache.conf et je change le fichier de configuration. En effet il a été mis sur 8080 il suffit donc de le mettre sur 80.
+
+4 J'ai relancé la machine et puis je suis allé vérifier sur la machine du client si tout fonctionne. Le links trouve la page html, ça fonctionne.
+
+## Description du problème
+Le client essaie d'accéder au site web interne de son entreprise via formation.lab par son nom de domaine ou 192.168.0.4 par son adresse IP mais sans succès. Le problème vient de la machine www. Le fichier apache a été mal configuré ce qui explique pourquoi la page web est inaccessible. Il a été configuré sur le port 8080 mais le client fais une demande pour le port 80. Apache écoute sur le mauvais port, il suffit de changer la configuration.
+
+## Solution proposée
+
+On peut régler le problème en changeant le numéro de port sur la configuration de la machine www qui se trouve dans /etc/apache2/apache.conf
+
+Listen **80  **
+ServerName www.formation.lab
+
+IncludeOptional mods-enabled/*.load
+IncludeOptional mods-enabled/*.conf
+
+ErrorLog /var/log/apache2/error.log
+LogFormat "%h %l %u %t \"%r\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" combined
+CustomLog /var/log/apache2/access.log combined
+LogLevel debug
