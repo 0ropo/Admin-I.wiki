@@ -130,31 +130,45 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 ## Mode opératoire
 
 1. Je me suis connecté à l'ordinateur du client pour vérifier qu'il ait une adresse IP grâce à ifconfig. Comme c'était déjà le cas j'ai directement procédé à un ping www.google.com pour vérifier que le client ait accès à Internet. Le ping est réussi. J'en conclu pour l'instant qu'il sait qui est son résolveur DNS.
+
+
 ![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20100446.png)
+
 ![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20100517.png)
 
 
 2. Par la suite j'ai décidé de faire un ping vers www.formation.lab. Comme le client l'a précisé dans les symptômes il n'a pas accès à Internet. Le ping m'indique un message d'erreur disant qu'il ne reconnait pas le nom de domaine. J'effectue un dig sur www.formation.lab pour vérifier et le résultat montre que le résolveur DNS ne connait pas de machine possédant ce nom de domaine. Cela laisse penser qu'il y'a un problème avec le SOA.
+
+
 ![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20100623.png)
+
 ![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20170626.png)
+
 ![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20100607.png)
 
+
 3. Je vais voir dans Wireshark et je trouve dans ma capture que la réponse DNS ne contient pas d'adresse pour ce nom de domaine. 
+
 ![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20171118.png)
+
 
 4. J'ai décidé de vérifier le fichier named.conf du résolveur pour commencer. J'utilise nano et je vois qu'il manque une zone vers formation.lab. Dans le doute j'ai aussi vérifié dans le fichier named.conf du SOA et il n'y a pas de problème. 
 
 named.conf du résolveur:
+
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-22%20215948.png)
 
 
 5. J'ai rajouté la zone manquante dans le fichier named.conf du résolveur DNS avec la commande nano. Puis j'ai relancé la machine avec named -g.
+
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-22%20220149.png)
 
 
 
 6. J'ai terminé par faire un dig et un ping sur www.formation.lab. Les 2 commandes reçoivent des réponses.
+
 ![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20172147.png)
+
 ![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20172134.png)
 
 
@@ -192,13 +206,15 @@ Symptôme : Comme pour la situation 2, l'employé occupant le poste "Client-1" a
 Sans surprise je reçois un message d'erreur. Je teste aussi avec nslookup pour vérifier, toujours sans succès.
 
 ![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20223117.png)
+
 ![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20223127.png)
 
 2. En ouvrant ma trace Wireshark je remarque que cette fois-ci le problème vient du SOA qui a surement du être mal configuré. En effet le PC client reçoit un retour de la part du résolveur qui dit qu'il y'a une erreur.
 
 ![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20223830.png)
 
-3. En allant checker le fichier zone formation.lab du SOA je remarque qu'il manque les points au nom de domaine. Sans ce point final le nom de domaine n'est plus considéré comme complet/absolu. Il est normal qu'il soit pas possible d'y retrouver l'adresse IP par le client si le nom de domaine est "pas bon"
+3. En allant checker le fichier zone formation.lab du SOA je remarque qu'il manque les points au nom de domaine. Sans ce point final le nom de domaine n'est plus considéré comme complet/absolu. Il est normal qu'il soit pas possible d'y retrouver l'adresse IP par le client si le nom de domaine est "pas bon".
+
 ![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20231938.png)
 
 4. En utilisant nano je modifie la configuration. Je remarque aussi qu'il faut aussi compléter la ligne @ IN MX 10 mail par @ IN MX 10 mail.formation.lab.
@@ -212,7 +228,9 @@ Sans surprise je reçois un message d'erreur. Je teste aussi avec nslookup pour 
 6. Je refais un ping , un dig et encore un nslookup depuis le client. Les réponses qui reviennent sont positives me confirmant bien que le client peut accéder à l'intranet.
 
 ![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20232551.png)
+
 ![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20232616.png)
+
 ![](https://github.com/0ropo/Admin-I/blob/dns3/Capture%20d'écran%202023-12-22%20232631.png)
 
 ## Description du problème
