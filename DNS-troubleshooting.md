@@ -99,6 +99,7 @@ L'employé occupant le poste "Client-1" se plaint de ne plus pouvoir naviguer su
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20215511.png)
 
 5. Effectivement en examinant les échanges capturée sur ma trace Wireshark, j'observe que lors de la requête DHCP de client-1 aucune information sur le serveur DNS n'est fournie(l'option 6 n'apparaît pas).
+
 ![](https://github.com/0ropo/Admin-I/blob/main/Capture%20d'écran%202023-12-21%20213105.png)
 
 
@@ -147,7 +148,7 @@ L'employé occupant le poste "Client-1" a bien accès à Internet, mais ne peut 
 ![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20100607.png)
 
 
-3. Je vais voir dans Wireshark et je trouve dans ma capture que la réponse DNS ne contient pas d'adresse pour ce nom de domaine. 
+3. Je vais voir dans Wireshark et je trouve dans ma capture que la réponse DNS ne contient pas d'adresse pour ce nom de domaine.(Il n'y a pas de "answer" donc pas de réponse)
 
 ![](https://github.com/0ropo/Admin-I/blob/dns2/Capture%20d'écran%202023-12-22%20171118.png)
 
